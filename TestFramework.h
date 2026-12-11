@@ -584,6 +584,15 @@ namespace TFW
 
 //##################### simple comparison macros #####################
 
+#define TEST_FAILED(stmt)\
+	if (true)\
+	{\
+		TFW::failed() = true;\
+		TFW::message() = "FAILED: " + QByteArray(stmt) + "\n"\
+						 + "location : " + TFW::name(__FILE__) + ":" + TFW::number(__LINE__);\
+		return;\
+	}
+
 #define IS_TRUE(stmt)\
 	if ((stmt)==false)\
 	{\
